@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>OnlineShop - Accueil</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
+</head>
+
+<body>
+
+  <header class="entete">
+    <div class="conteneur-entete">
+      <a href="./index.html">
+        <img class="logo" src="./assets/img/logo.svg" alt="logo">
+      </a>
+      <nav class="navbar">
+        <ul class="navbar-links">
+          <li><a class="navbar-link" href="./index.html">Accueil</a></li>
+          <li><a class="navbar-link" href="./products.html">Produits</a></li>
+          <li><a class="navbar-link" href="./contact.html">Contact</a></li>
+          <li class="navbar-cart">
+            <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
+              <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
+                <i class="fa fa-shopping-cart fa-stack-1x"></i>
+              </span>
+              <span class="count">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>Panier</h2>
+    <div class="panier-achats">
+
+      <div class="border-row">
+        <button class="invisible premiere-colonne">X</button>
+        <p class="nom-produit-col"><b>Produit</b></p>
+        <p class="prix-unitaire-col"><b>Prix unitaire</b></p>
+        <p class="quantite-col"><b>Quantité</b></p>
+        <p class="prix-col"><b>Prix</b></p>
+      </div>
+      <div class="row">
+        <div class="premiere-colonne">
+          <i class="fas fa-times"></i>
+        </div>
+        <a href="./product.html" class="nom-produit-col">Apple TV</a>
+        <p class="prix-unitaire-col">249.99 $</p>
+        <div class="quantite-col">
+          <i class="fas fa-minus"></i>1<i class="fas fa-plus"></i>
+        </div>
+        <p class="prix-col">249.99 $</p>
+      </div>
+      <div class="row">
+        <div class="premiere-colonne">
+          <i class="fas fa-times"></i>
+        </div>
+        <a href="./product.html" class="nom-produit-col">Portable</a>
+        <p class="prix-unitaire-col">699.99 $</p>
+        <div class="quantite-col">
+          <i class="fas fa-minus"></i>1<i class="fas fa-plus"></i>
+        </div>
+        <p class="prix-col">2799.96 $</p>
+      </div>
+      <div class="row border-row">
+        <div class="premiere-colonne">
+          <i class="fas fa-times"></i>
+        </div>
+        <a href="./product.html" class="nom-produit-col">Nikon D7000</a>
+        <p class="prix-unitaire-col">549.99 $</p>
+        <div class="quantite-col">
+          <i class="fas fa-minus"></i>1<i class="fas fa-plus"></i>
+        </div>
+        <p class="prix-col">1099.98 $</p>
+      </div>
+
+      <div class="row total-row">
+        <p>Total: <b>4149.93 $</b></p>
+      </div>
+
+      <div class="commander-row">
+        <button class="button">Vider le panier</button>
+        <button class="button"><a href="./order.html">Commander <i class="fas fa-chevron-right"></i><i
+              class="fas fa-chevron-right"></i></a>
+        </button>
+      </div>
+    </div>
+  </main>
+
+
+  <footer>
+    Andréa Noukoua (20279717),
+    Thierno Ahmadou Oury Diallo (20291586),
+    Anmar Rahman (20127696).
+  </footer>
+
+</body>
+
+</html>

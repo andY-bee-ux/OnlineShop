@@ -1,0 +1,482 @@
+/* Cette partie est pour tous le code css qui est communs entre toutes les pages de notre code html */
+
+/* UNIVERSEL */
+
+* {
+  font-family: Arial;
+}
+
+main {
+  padding: 0 20px;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  /* J'ai ajouté an margin 0 ici parce que je pense que dans mon browser, ca met un margin de 8px sur le body par défaut, du coup l'entete et le pieds de la page ne prennais pas la largeur totale de l'écran */
+}
+
+.entete {
+  background-color: #14597f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  border-bottom: 1px solid #0b2d3d;
+  /* padding: 0 20px; */
+  /* Le padding ici devrait etre sur le class .conteneur-entete car le padding devrait etre sur le contenu de l'entete pas sur l'entete elle meme. Jai ajouter un padding gauche droite de 20px a le class .conteneur-entete */
+}
+
+.conteneur-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.navbar-links {
+  display: flex;
+}
+
+.navbar-links li {
+  margin-right: 25px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-cart {
+  margin-right: 0px !important;
+}
+
+.navbar-link:link,
+.navbar-link:visited {
+  color: white;
+  text-decoration: none;
+  padding: 10px 8px;
+}
+
+.active {
+  background-color: #1fb5e9;
+  border-radius: 4px;
+  padding: 10px 8px;
+}
+
+.logo {
+  width: 200px;
+}
+
+.shopping-cart {
+  background-color: #14597f;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  color: #14597f;
+}
+
+.shopping-cart:link {
+  color: white;
+  text-decoration: none;
+}
+
+.count {
+  background-color: #d9534f;
+  border-radius: 50%;
+  color: white;
+  padding: 2px 6px;
+  margin-left: -1vw;
+  z-index: 100;
+  font-size: 12px;
+}
+
+/* Le id shopping-cart-color est inutil car on peut changer la couleur du shopping cart avec la classe .shopping-cart, donc jai enlevé le id #shopping-cart-color ici et dans la partie html
+ */
+
+/* #shopping-cart-color {
+  color: #14597f;
+} */
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #eeeeee;
+  border-top: 1px solid #cccccc;
+  padding: 16px 0;
+  position: absolute;
+  bottom: 0;
+  margin-top: auto;
+  width: 100%;
+}
+
+/* UNIVERSEL */
+
+/* ------------------------------------------------------ */
+
+/* index.html */
+
+.image-acceuil {
+  float: right;
+}
+
+/* index.html */
+
+/* ------------------------------------------------------ */
+
+/* btn commun entre index.html et order.html */
+.btn {
+  background-color: #14597f;
+  border: 1px solid #0b2d3d;
+  border-radius: 4px;
+  text-decoration: none;
+  color: white;
+  padding: 10px 10px;
+  transition: 0.2s ease-out;
+}
+
+.btn:hover {
+  background-color: #1fb5e9;
+}
+/* btn commun entre index.html et order.html */
+
+/* ------------------------------------------------------ */
+
+/* products.html */
+
+.contenu-page-produits {
+  display: flex;
+  text-decoration: none;
+}
+
+.barre-laterale {
+  width: 20%;
+  margin-right: 5%;
+}
+
+#productcriteria button,
+#productcategories button {
+  text-align: left;
+  background-color: white;
+  border: 1px solid #999999;
+  transition: 0.2s ease-out;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#productcriteria button:hover,
+#productcategories button:hover {
+  background-color: #f3f3f3;
+}
+
+.product-categories-buttons,
+.product-criteria-buttons {
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panneau-principal {
+  width: 75%;
+}
+
+.titre-page-produits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.productslist {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.productslist a {
+  width: 30%;
+  border: 1px solid #999999;
+  border-radius: 4px;
+  transition: 0.2s ease-out;
+  text-decoration: none;
+  color: black;
+}
+.productslist a > p {
+  text-align: right;
+}
+
+.productslist h2 {
+  margin-left: 1vw;
+}
+
+.productslist p {
+  margin-right: 1vw;
+}
+
+.productslist img {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.productslist a:hover {
+  background-color: #f3f3f3;
+}
+
+.selected {
+  background-color: #ddf2fb;
+}
+
+.conteneur-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* products.html */
+
+/* ------------------------------------------------------ */
+
+/* product.html */
+
+.description-image-produit {
+  display: flex;
+  gap: 16vw;
+}
+
+.description-image-produit img {
+  cursor: pointer;
+  width: 400px;
+}
+
+.description-image-produit col {
+  width: 50%;
+}
+
+.prix-formulaire {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 6px dotted #f3f3f3;
+}
+
+.form-control {
+  border: 1px solid #999999;
+  border-radius: 4px;
+  /* width: 48px;
+  height: 32px; */
+}
+
+.formulaire-ajouter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.formulaire-ajouter input {
+  width: 48px;
+  height: 32px;
+}
+
+/* product.html */
+
+/* ------------------------------------------------------ */
+
+/* input-ajouter est inutil, on l'a pas utilisé */
+
+/* .input-ajouter {
+  text-decoration: none;
+} */
+
+/* button commun entre product.html et shopping-cart.html */
+
+.button {
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #14597f;
+  padding: 0 10px;
+  border-radius: 8px;
+  gap: 8px;
+  height: 40px;
+  cursor: pointer;
+}
+
+/* button commun entre product.html et shopping-cart.html */
+
+/* ------------------------------------------------------ */
+
+/* contact.html */
+
+.soustitre-contact {
+  margin-bottom: 40px;
+}
+
+.contact-info {
+  border: 1px solid #999999;
+  border-radius: 4px;
+  display: flex;
+}
+
+.contact-info p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  width: 33.33%;
+}
+
+.contact-info a {
+  text-decoration: none;
+}
+
+/* contact.html */
+
+/* ------------------------------------------------------ */
+
+/* shopping-cart.html */
+
+.panier-achats {
+  display: flex;
+  flex-direction: column;
+}
+
+.border-row {
+  border-bottom: 1px solid black;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.premiere-colonne {
+  max-width: 30px;
+}
+
+.nom-produit-col,
+.prix-unitaire-col {
+  width: 30%;
+}
+
+.quantite-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.prix-col,
+.quantite-col {
+  width: 20%;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+  height: 42px;
+}
+
+.row i {
+  border-radius: 35px;
+  padding: 6px 6px;
+  background-color: #dddddd;
+}
+
+.row a {
+  text-decoration: none;
+  color: blue;
+}
+
+.row a:link {
+  color: #1fb5e9;
+  text-decoration: none;
+}
+
+.row i:hover {
+  background-color: #bbbbbb;
+}
+
+.prix-col {
+  text-align: right;
+}
+
+.total-row {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+
+.commander-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+  height: 42px;
+}
+
+.commander-row a {
+  color: white;
+  text-decoration: none;
+}
+
+/* shopping-cart.html */
+
+/* ------------------------------------------------------ */
+
+/* order.html */
+
+.form-commande {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5%;
+}
+
+.form-commande input {
+  height: 32px;
+}
+
+.form-commande div {
+  width: 47%;
+  margin-bottom: 24px;
+  gap: 8px;
+}
+
+.form-commande-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.titre-form {
+  margin-bottom: 24px;
+}
+
+.btn-payer {
+  display: flex;
+  justify-content: end;
+  margin-right: 3%;
+}
+
+/* order.html */
+
+/* ------------------------------------------------------ */
+
+/* confirmation.html */
+
+.confirmation-titre {
+  font-size: 32px;
+}
+
+/* confirmation.html */
