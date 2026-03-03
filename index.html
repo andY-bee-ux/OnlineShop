@@ -6,66 +6,65 @@
   <title>OnlineShop - Accueil</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="assets/scripts/entete.js"></script>
 </head>
 
+<!-- 
+Andréa Noukoua (20279717),
+Thierno Ahmadou Oury Diallo (20291586),
+Anmar Rahman (20127696). 
+-->
+
 <body>
-  <header class="entete">
-    <div class="conteneur-entete">
-      <a href="./index.html">
-        <img class="logo" src="./assets/img/logo.svg" alt="logo">
+  <div class="main-content">
+
+    <header class="entete">
+      <div class="contenu-entete">
+        <a href="./index.html">
+          <div>
+            <img class="logo" src="./assets/img/logo.svg" alt="logo">
+          </div>
+        </a>
+        <nav>
+          <ul class="navbar-links">
+            <li><a class="navbar-link active" href="./index.html">Accueil</a></li>
+            <li><a class="navbar-link" href="./products.html">Produits</a></li>
+            <li><a class="navbar-link" href="./contact.html">Contact</a></li>
+            <li>
+              <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
+                <span class="fa-stack fa-lg">
+                  <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
+                  <i class="fa fa-shopping-cart fa-stack-1x"></i>
+                </span>
+                <span id="cart-count" class="count">3</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <img class="image-accueil" src="./assets/img/home.png" alt="home">
+      <h1>Le site n°1 pour les achats en ligne!</h1>
+
+      <p id="paragraphe-accueil"> Découvrez nos différents produits au meilleur prix.</p>
+      <a class="btn" href="./products.html"> En savoir plus <i class="fas fa-chevron-right"></i><i
+          class="fas fa-chevron-right"></i>
+
       </a>
-      <nav class="navbar">
-        <!-- J'ai changé le class liens en class navbar-links parce que je trouve que le class navbar-links est plus significatif -->
-        <ul class="navbar-links">
-          <!-- J'ai changé le class white en class navbar-link parce que je trouve que le class navbar-link est plus significatif -->
-          <li><a class="navbar-link active" href="./index.html">Accueil</a></li>
-          <li><a class="navbar-link" href="./products.html">Produits</a></li>
-          <li><a class="navbar-link" href="./contact.html">Contact</a></li>
-          <!-- Ici il faut mettre un li autour du a tag du shopping cart sinon c'est du balisage incorrect. Puisque on avait mit du css qui ajoute un margin right a tous les li de notre ul alors ce li du shopping cart avait un margin right a droite mais puisque c'est le dernier element a droite, ca creait un probleme de dimensions, alors j'ai ajoute au nouveau li une classe qui s'appelle navbar-cart qui a un margin right de 0px -->
-          <!-- <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
-            <span class="fa-stack fa-lg">
-              <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-              <i class="fa fa-shopping-cart fa-stack-1x"></i>
-            </span>
-            <span class="count">3</span>
-          </a> -->
-          <li class="navbar-cart">
-            <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
-              <span class="fa-stack fa-lg">
-                <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                <i class="fa fa-shopping-cart fa-stack-1x"></i>
-              </span>
-              <span class="count">3</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    </main>
 
-  <!-- Jai fait la structure de chaque page comme ca : le body qui englobe tout ensuite dans le body il ya 3 choses, le header (entete) le main (contenu principal) et le footer (pieds). le main et le contenu de l'entete on un max-width de 1200px -->
+  </div>
 
-  <main>
-    <img class="image-acceuil" src="./assets/img/home.png" width="600px" alt="home">
-    <h1>Le site n°1 pour les achats en ligne!</h1>
-
-    <p> Découvrez nos différents produits au meilleur prix.</p>
-    <!-- Le class .arrows dans le span est inutil, il faut l'enlever, je pense on l'avait mit pour quelque chose mais apres on ne la pas utilisé -->
-    <a class="btn" href="./products.html"> En savoir plus <span class="arrows"><i class="fas fa-chevron-right"></i><i
-          class="fas fa-chevron-right"></i></span>
-    </a>
-  </main>
-
-  <!-- On avait oublié d"enlever ce br inutil -->
-
-  <!-- <br>
-  <br> -->
-
-  <footer>
+  <footer>Par
     Andréa Noukoua (20279717),
     Thierno Ahmadou Oury Diallo (20291586),
     Anmar Rahman (20127696).
   </footer>
 </body>
+
+
 
 </html>

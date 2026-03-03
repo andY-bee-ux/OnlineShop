@@ -6,39 +6,57 @@
   <title>OnlineShop - Accueil</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="assets/scripts/entete.js"></script>
+  <script src="assets/scripts/confirmation.js"></script>
+
 </head>
 
+<!-- 
+Andréa Noukoua (20279717),
+Thierno Ahmadou Oury Diallo (20291586),
+Anmar Rahman (20127696). 
+-->
+
 <body>
-  <header class="entete">
-    <div class="conteneur-entete">
-      <a href="./index.html">
-        <img class="logo" src="./assets/img/logo.svg" alt="logo">
-      </a>
-      <nav class="navbar">
-        <ul class="navbar-links">
-          <li><a class="navbar-link" href="./index.html">Accueil</a></li>
-          <li><a class="navbar-link" href="./products.html">Produits</a></li>
-          <li><a class="navbar-link" href="./contact.html">Contact</a></li>
-          <li class="navbar-cart">
-            <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
-              <span class="fa-stack fa-lg">
-                <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                <i class="fa fa-shopping-cart fa-stack-1x"></i>
-              </span>
-              <span class="count">3</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <p class="confirmation-titre"><b>Votre commande a été completée avec succès Thomas Shelby.</b></p>
-    <p>Votre numéro de confirmation est le <b>00001</b>.</p>
-  </main>
+  <div class="main-content">
 
-  <footer>
+    <header class="entete">
+      <div class="contenu-entete">
+        <a href="./index.html">
+          <div>
+            <img class="logo" src="./assets/img/logo.svg" alt="logo">
+          </div>
+        </a>
+        <nav>
+          <ul class="navbar-links">
+            <li><a class="navbar-link" href="./index.html">Accueil</a></li>
+            <li><a class="navbar-link" href="./products.html">Produits</a></li>
+            <li><a class="navbar-link" href="./contact.html">Contact</a></li>
+            <li class="navbar-cart">
+              <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
+                <span class="fa-stack fa-lg">
+                  <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
+                  <i class="fa fa-shopping-cart fa-stack-1x"></i>
+                </span>
+                <span id="cart-count" class="count">3</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <p id="confirmation-titre"><b>Votre commande est confirmée avec succès <span id="name">Amal Ben
+            Abdellah</span>!</b></p>
+      <p>Votre numéro de confirmation est le <b id="confirmation-number">00001</b>.</p>
+    </main>
+
+  </div>
+
+  <footer>Par
     Andréa Noukoua (20279717),
     Thierno Ahmadou Oury Diallo (20291586),
     Anmar Rahman (20127696).

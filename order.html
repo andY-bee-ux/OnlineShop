@@ -6,96 +6,102 @@
   <title>OnlineShop - Accueil</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.1/jquery.validate.min.js"></script>
+  <script type="text/javascript" src="./assets/js/messages_fr.js"></script>
+  <script type="text/javascript" src="./assets/js/jquery.validate.min.js"></script>
+  <script type="text/javascript" src=".assets/js/additional-methods.min.js"></script>
+  <script src="assets/scripts/entete.js"></script>
+  <script src="assets/scripts/order.js"></script>
 </head>
+
+
+<!-- 
+Andréa Noukoua (20279717),
+Thierno Ahmadou Oury Diallo (20291586),
+Anmar Rahman (20127696). 
+-->
 
 <body>
 
-  <header class="entete">
-    <div class="conteneur-entete">
-      <a href="./index.html">
-        <img class="logo" src="./assets/img/logo.svg" alt="logo">
-      </a>
-      <nav class="navbar">
-        <ul class="navbar-links">
-          <li><a class="navbar-link" href="./index.html">Accueil</a></li>
-          <li><a class="navbar-link" href="./products.html">Produits</a></li>
-          <li><a class="navbar-link" href="./contact.html">Contact</a></li>
-          <li class="navbar-cart">
-            <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
-              <span class="fa-stack fa-lg">
-                <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                <i class="fa fa-shopping-cart fa-stack-1x"></i>
-              </span>
-              <span class="count">3</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="main-content">
 
-
-  <main>
-    <h3 class="titre-form">Commande</h3>
-    <form action="./confirmation.html">
-
-
-      <h3>Contact</h3>
-      <div class="form-commande">
-
-        <div class="form-commande-row">
-          <label for="firstname"><b>Prénom</b></label>
-          <input class="form-control" type="text" name="prenom" id="firstname" placeholder="  Prénom" required
-            autofocus>
-        </div>
-
-        <div class="form-commande-row">
-          <label for="lastname"><b>Nom</b></label>
-          <input class="form-control" type="text" name="nom" id="lastname" placeholder="  Nom" required>
-        </div>
-
-        <div class="form-commande-row">
-          <label for="email"><b>Adresse courriel</b></label>
-          <input class="form-control" type="email" name="courriel" id="email" required placeholder="  Adresse courriel">
-        </div>
-
-        <div class="form-commande-row">
-          <label for="phone"><b>Téléphone</b></label>
-          <input class="form-control" type="tel" name="telephone" id="phone" required placeholder="  ###-###-####"
-            pattern="\d{10}">
-        </div>
-
+    <header class="entete">
+      <div class="contenu-entete">
+        <a href="./index.html">
+          <div>
+            <img class="logo" src="./assets/img/logo.svg" alt="logo">
+          </div>
+        </a>
+        <nav>
+          <ul class="navbar-links">
+            <li><a class="navbar-link" href="./index.html">Accueil</a></li>
+            <li><a class="navbar-link" href="./products.html">Produits</a></li>
+            <li><a class="navbar-link" href="./contact.html">Contact</a></li>
+            <li>
+              <a class="shopping-cart" href="./shopping-cart.html" title="Panier">
+                <span class="fa-stack fa-lg">
+                  <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
+                  <i class="fa fa-shopping-cart fa-stack-1x"></i>
+                </span>
+                <span id="cart-count" class="count">3</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
+    </header>
+
+    <main>
+      <h3 class="titre-form">Commande</h3>
+      <form id="order-form" action="./confirmation.html">
 
 
-
-      <div>
-        <h3 class="titre-form">Paiement</h3>
-        <div class="form-commande">
-
-          <div class="form-commande-row">
-            <label for="creditcard"><b>Numéro de carte de crédit</b></label>
-            <input class="form-control" type="text" name="" id="creditcard" required placeholder="  **** **** **** ****"
-              pattern="\d{16}">
+        <h3>Contact</h3>
+        <div class="formulaire-commande">
+          <div class="col">
+            <div class="form-commande-row">
+              <label for="firstname"><b>Prénom</b></label>
+              <input class="form-control" type="text" name="firstname" id="firstname" placeholder="  Prénom" autofocus>
+            </div>
+            <div class="form-commande-row">
+              <label for="email"><b>Adresse courriel</b></label>
+              <input class="form-control" type="email" name="email" id="email" placeholder="  Adresse courriel">
+            </div>
+            <h3 class="titre-form">Paiement</h3>
+            <div class="form-commande-row">
+              <label for="creditcard"><b>Numéro de carte de crédit</b></label>
+              <input class="form-control" type="text" name="creditcard" id="creditcard"
+                placeholder="  •••• •••• •••• ••••">
+            </div>
           </div>
 
-          <div class="form-commande-row">
-            <label for="creditcardexpiry"><b>Expiration (mm/aa)</b></label>
-            <input class="form-control" type="text" name="" id="creditcardexpiry" required placeholder="  mm/aa"
-              pattern="(0[1-9]|1[0-2])(2[4-9]|5[0-9])">
+          <div class="col">
+            <div class="form-commande-row">
+              <label for="lastname"><b>Nom</b></label>
+              <input class="form-control" type="text" name="lastname" id="lastname" placeholder="  Nom">
+            </div>
+            <div class="form-commande-row">
+              <label for="phone"><b>Téléphone</b></label>
+              <input class="form-control" type="tel" name="phone" id="phone" placeholder="  ###-###-####">
+            </div>
+            <h3 class="titre-form invisible">Paiement</h3>
+            <div class="form-commande-row">
+              <label for="creditcardexpiry"><b>Expiration (mm/aa)</b></label>
+              <input class="form-control" type="text" name="creditcardexpiry" id="creditcardexpiry"
+                placeholder="  mm/aa">
+            </div>
           </div>
-          <!-- Ici, la valeur de AA commence à 24 car une carte de crédit qui expire avant 2024 ne marchera pas-->
         </div>
         <div class="btn-payer">
-          <input class="btn" type="submit" value="Payer >>">
+          <input onclick="recupererNomClient()" class="btn" type="submit" value="Payer >>">
         </div>
+      </form>
+    </main>
 
-      </div>
+  </div>
 
-    </form>
-  </main>
-
-  <footer>
+  <footer>Par
     Andréa Noukoua (20279717),
     Thierno Ahmadou Oury Diallo (20291586),
     Anmar Rahman (20127696).

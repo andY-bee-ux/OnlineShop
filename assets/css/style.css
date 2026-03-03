@@ -1,20 +1,29 @@
-/* Cette partie est pour tous le code css qui est communs entre toutes les pages de notre code html */
-
-/* UNIVERSEL */
+/* Style commun à toutes les pages html. */
 
 * {
-  font-family: Arial;
+  font-family: Arial, sans-serif; /*Nous avons défini la police d'écriture générique sans-sérif afin que si le navigateur ne reconnaît pas Arial, le texte s'affichera tout de même avec une police sans-sérif.*/
+  box-sizing: border-box;
 }
 
 main {
   padding: 0 20px;
+  flex-grow: 1;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
+html {
+  height: 100%;
+}
 body {
-  position: relative;
   min-height: 100vh;
-  margin: 0;
-  /* J'ai ajouté an margin 0 ici parce que je pense que dans mon browser, ca met un margin de 8px sur le body par défaut, du coup l'entete et le pieds de la page ne prennais pas la largeur totale de l'écran */
+  margin: 0 auto;
+}
+
+.main-content {
+  min-height: calc(
+    100vh - 70px
+  ); /* cette classe englobe l'entête et le contenu principal des pages. Comme le footer a une hauteur de 70 px, la hauteur de cet ensemble sera la hauteur totale de la page moins celle du footer. Ainsi, le footer restera toujours après le contenu de la page.*/
 }
 
 .entete {
@@ -24,34 +33,28 @@ body {
   align-items: center;
   height: 60px;
   border-bottom: 1px solid #0b2d3d;
-  /* padding: 0 20px; */
-  /* Le padding ici devrait etre sur le class .conteneur-entete car le padding devrait etre sur le contenu de l'entete pas sur l'entete elle meme. Jai ajouter un padding gauche droite de 20px a le class .conteneur-entete */
 }
 
-.conteneur-entete {
+.contenu-entete {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
   max-width: 1200px;
-  padding: 0 20px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .navbar-links {
   display: flex;
+  gap: 8px;
 }
 
 .navbar-links li {
-  margin-right: 25px;
   list-style: none;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.navbar-cart {
-  margin-right: 0px !important;
 }
 
 .navbar-link:link,
@@ -92,43 +95,37 @@ body {
   margin-left: -1vw;
   z-index: 100;
   font-size: 12px;
+  display: none;
 }
 
-/* Le id shopping-cart-color est inutil car on peut changer la couleur du shopping cart avec la classe .shopping-cart, donc jai enlevé le id #shopping-cart-color ici et dans la partie html
- */
-
-/* #shopping-cart-color {
-  color: #14597f;
-} */
-
 footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   background-color: #eeeeee;
   border-top: 1px solid #cccccc;
   padding: 16px 0;
-  position: absolute;
-  bottom: 0;
-  margin-top: auto;
   width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* UNIVERSEL */
+/* Fin: style commun à toutes les pages html*/
 
-/* ------------------------------------------------------ */
+/* index.html:début */
 
-/* index.html */
-
-.image-acceuil {
+.image-accueil {
   float: right;
+  max-width: 400px;
 }
 
-/* index.html */
+#paragraphe-accueil {
+  margin-bottom: 28px;
+}
 
-/* ------------------------------------------------------ */
+/* index.html :fin*/
 
-/* btn commun entre index.html et order.html */
+/* button commun aux pages index.html, order.html et shopping-cart.html :début*/
+
 .btn {
   background-color: #14597f;
   border: 1px solid #0b2d3d;
@@ -137,20 +134,21 @@ footer {
   color: white;
   padding: 10px 10px;
   transition: 0.2s ease-out;
+  font-size: 16px;
 }
 
 .btn:hover {
   background-color: #1fb5e9;
 }
-/* btn commun entre index.html et order.html */
 
-/* ------------------------------------------------------ */
+/* button commun aux pages index.html,order.html et shopping-cart.html:fin */
 
-/* products.html */
+/* products.html :début */
 
 .contenu-page-produits {
   display: flex;
   text-decoration: none;
+  margin-bottom: 24px;
 }
 
 .barre-laterale {
@@ -158,18 +156,20 @@ footer {
   margin-right: 5%;
 }
 
-#productcriteria button,
-#productcategories button {
+.product-criteria-buttons button,
+.product-categories-buttons button {
   text-align: left;
   background-color: white;
-  border: 1px solid #999999;
+  border-top: 1px solid #999999;
+  border-left: 1px solid #999999;
+  border-right: 1px solid #999999;
   transition: 0.2s ease-out;
   padding: 8px;
   cursor: pointer;
 }
 
-#productcriteria button:hover,
-#productcategories button:hover {
+.product-criteria-buttons button:hover,
+.product-categories-buttons button:hover {
   background-color: #f3f3f3;
 }
 
@@ -178,6 +178,24 @@ footer {
   border-radius: 4px;
   display: flex;
   flex-direction: column;
+}
+
+.product-categories-buttons button:first-child,
+.product-criteria-buttons button:first-child {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.product-categories-buttons button:last-child,
+.product-criteria-buttons button:last-child {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-bottom: 1px solid #999999;
+}
+
+.product-categories-buttons button:not(:last-child),
+.product-criteria-buttons button:not(:last-child) {
+  border-bottom: none;
 }
 
 .panneau-principal {
@@ -190,45 +208,24 @@ footer {
   align-items: center;
 }
 
-.productslist {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
+.productlistgrid {
+  display: grid;
+  gap: 16px 17.5px;
+  grid-template-columns: 32% 32% 32%;
 }
 
-.productslist a {
-  width: 30%;
-  border: 1px solid #999999;
-  border-radius: 4px;
-  transition: 0.2s ease-out;
-  text-decoration: none;
-  color: black;
-}
-.productslist a > p {
-  text-align: right;
-}
-
-.productslist h2 {
-  margin-left: 1vw;
-}
-
-.productslist p {
-  margin-right: 1vw;
-}
-
-.productslist img {
+.productlistgrid img {
   width: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.productslist a:hover {
+.productlistgrid a:hover {
   background-color: #f3f3f3;
 }
 
 .selected {
-  background-color: #ddf2fb;
+  background-color: #ddf2fb !important;
 }
 
 .conteneur-image {
@@ -236,15 +233,37 @@ footer {
   align-items: center;
   justify-content: center;
 }
-/* products.html */
 
-/* ------------------------------------------------------ */
+.grid-item {
+  border: 1px solid #999999;
+  border-radius: 4px;
+  transition: 0.2s ease-out;
+  text-decoration: none;
+  color: black;
+}
 
-/* product.html */
+.grid-item p {
+  text-align: right;
+  padding-right: 16px;
+}
+.grid-item h3 {
+  padding-left: 16px;
+}
+
+/* products.html :fin */
+
+/* Classe commune aux pages product.html et order.html :début */
+
+.col {
+  width: 50%;
+}
+
+/* Classe commune aux pages product.html et order.html :fin */
+
+/* product.html : début */
 
 .description-image-produit {
   display: flex;
-  gap: 16vw;
 }
 
 .description-image-produit img {
@@ -260,60 +279,51 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 6px dotted #f3f3f3;
+  border-top: 1px dashed #999999;
+  padding-top: 12px;
 }
 
 .form-control {
   border: 1px solid #999999;
   border-radius: 4px;
-  /* width: 48px;
-  height: 32px; */
 }
 
-.formulaire-ajouter {
+#add-to-cart-form {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
 }
 
-.formulaire-ajouter input {
-  width: 48px;
-  height: 32px;
-}
-
-/* product.html */
-
-/* ------------------------------------------------------ */
-
-/* input-ajouter est inutil, on l'a pas utilisé */
-
-/* .input-ajouter {
-  text-decoration: none;
-} */
-
-/* button commun entre product.html et shopping-cart.html */
-
-.button {
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #14597f;
-  padding: 0 10px;
-  border-radius: 8px;
-  gap: 8px;
+#add-to-cart-form input {
+  width: 56px;
   height: 40px;
-  cursor: pointer;
+}
+#add-to-cart-form input[type="number"] {
+  padding: 10px;
 }
 
-/* button commun entre product.html et shopping-cart.html */
+#dialog {
+  color: white;
+  background: black;
+  padding: 14px 20px;
+  border-radius: 4px;
+  position: fixed;
+}
 
-/* ------------------------------------------------------ */
+.hidden {
+  display: none;
+}
 
-/* contact.html */
+.show {
+  display: block;
+}
 
-.soustitre-contact {
+/* product.html: fin*/
+
+/* contact.html :début */
+
+#paragraphe-contact {
   margin-bottom: 40px;
 }
 
@@ -334,28 +344,20 @@ footer {
 
 .contact-info a {
   text-decoration: none;
+  color: #196d9b;
 }
 
-/* contact.html */
+/* contact.html :fin */
 
-/* ------------------------------------------------------ */
-
-/* shopping-cart.html */
+/* shopping-cart.html: début*/
 
 .panier-achats {
   display: flex;
   flex-direction: column;
 }
 
-.border-row {
+.panier-achats .row:first-child {
   border-bottom: 1px solid black;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.invisible {
-  visibility: hidden;
 }
 
 .premiere-colonne {
@@ -363,7 +365,7 @@ footer {
 }
 
 .nom-produit-col,
-.prix-unitaire-col {
+.price {
   width: 30%;
 }
 
@@ -374,7 +376,7 @@ footer {
   gap: 8px;
 }
 
-.prix-col,
+.price,
 .quantite-col {
   width: 20%;
 }
@@ -387,15 +389,9 @@ footer {
   height: 42px;
 }
 
-.row i {
-  border-radius: 35px;
-  padding: 6px 6px;
-  background-color: #dddddd;
-}
-
 .row a {
   text-decoration: none;
-  color: blue;
+  color: #196d9b;
 }
 
 .row a:link {
@@ -403,11 +399,7 @@ footer {
   text-decoration: none;
 }
 
-.row i:hover {
-  background-color: #bbbbbb;
-}
-
-.prix-col {
+.row p:last-child {
   text-align: right;
 }
 
@@ -415,6 +407,7 @@ footer {
   display: flex;
   justify-content: end;
   align-items: center;
+  border-top: 1px solid black;
 }
 
 .commander-row {
@@ -431,32 +424,78 @@ footer {
   text-decoration: none;
 }
 
-/* shopping-cart.html */
-
-/* ------------------------------------------------------ */
-
-/* order.html */
-
-.form-commande {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 5%;
+.quantity-btn,
+.remove-item-btn {
+  border-radius: 35px;
+  padding: 6px 6px;
+  background-color: #dddddd;
+  border: none;
 }
 
-.form-commande input {
+.quantity-btn:hover,
+.remove-item-btn:hover {
+  background-color: #bbbbbb;
+}
+
+/* shopping-cart.html:fin */
+
+/* Classe commune aux pages order.html et shopping-cart.html :début */
+
+.invisible {
+  visibility: hidden;
+}
+
+/* Pour la page order.html, la classe invisible permet de conserver l'alignement et l'espacement entre les différentes colonnes.*/
+/* Pour la page shopping-cart.html, la classe invisible permet de conserver l'alignement et l'espacement entre les différentes lignes de la deuxième colonne.*/
+
+/* Classe commune aux pages order.html et shopping-cart.html :fin */
+
+/* order.html :début */
+
+.error {
+  color: red;
+  margin-bottom: 0px;
+}
+
+label.error {
+  margin-bottom: 22px;
+}
+
+.error::placeholder {
+  color: red;
+  opacity: 0.4 !important;
+}
+
+.formulaire-commande {
+  display: flex;
+  gap: 16px;
+}
+
+.form-commande {
+  display: grid;
+  gap: 2% 2%;
+  grid-template-columns: 49% 49%;
+}
+
+.formulaire-commande input {
   height: 32px;
 }
 
-.form-commande div {
-  width: 47%;
-  margin-bottom: 24px;
+.formulaire-commande div {
   gap: 8px;
 }
 
 .form-commande-row {
   display: flex;
   flex-direction: column;
+}
+
+.form-commande-row > :last-child:not(label) {
+  margin-bottom: 48px;
+}
+
+.valid {
+  margin-bottom: 48px;
 }
 
 .titre-form {
@@ -466,17 +505,14 @@ footer {
 .btn-payer {
   display: flex;
   justify-content: end;
-  margin-right: 3%;
 }
 
-/* order.html */
+/* order.html :fin */
 
-/* ------------------------------------------------------ */
+/* confirmation.html :début */
 
-/* confirmation.html */
-
-.confirmation-titre {
+#confirmation-titre {
   font-size: 32px;
 }
 
-/* confirmation.html */
+/* confirmation.html :fin */
